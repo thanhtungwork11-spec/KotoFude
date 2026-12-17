@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi" data-motion="live">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KotoFude 言筆 — Thư phòng Tiếng Nhật Pre-N5 → N5 & Tập viết Bảng vẽ</title>
+    <meta
+      name="description"
+      content="Thư phòng tự học tiếng Nhật Pre-N5 đến N5 cho người Việt: Ngũ thập âm Kana, Phòng thư pháp chuẩn nét KanjiVG cho bảng vẽ cảm ứng lực, Kanji Hán-Việt, Ngữ pháp bản chất, Truyện đọc Tadoku và SRS."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+JP:wght@400;600;700&family=Shippori+Mincho:wght@500;600;700;800&family=Yuji+Syuku&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('kotofude_theme');
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-washi text-sumi dark:bg-sumi-dark-bg dark:text-sumi-dark-text antialiased selection:bg-vermilion/20">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

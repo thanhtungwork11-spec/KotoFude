@@ -1,0 +1,449 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Authentic Kyoto Washi & Sumi-e Palette */
+  --color-washi: #f7f3eb;
+  --color-washi-surface: #efe8dc;
+  --color-washi-card: #fcfaf5;
+  --color-sumi: #181715;
+  --color-sumi-muted: #57524a;
+  --color-sumi-subtle: #8a8277;
+  --color-border-washi: #dfd6c7;
+  --color-vermilion: #c83e2b;
+  --color-vermilion-hover: #a93020;
+  --color-indigo-jp: #26466d;
+  --color-indigo-jp-hover: #1c3554;
+  --color-matcha: #35684d;
+  --color-ochre: #b07a28;
+  --color-kintsugi: #c69c53;
+
+  /* Sumi-e Ink Dark Studio Tokens */
+  --color-sumi-dark-bg: #121110;
+  --color-sumi-dark-surface: #1a1917;
+  --color-sumi-dark-card: #211f1c;
+  --color-sumi-dark-border: #332f29;
+  --color-sumi-dark-text: #f3eee4;
+  --color-sumi-dark-muted: #a9a194;
+
+  /* Harmonized Vietnamese + Japanese Editorial Typography */
+  --font-sans: "Be Vietnam Pro", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  --font-jp: "Noto Sans JP", "Be Vietnam Pro", sans-serif;
+  --font-serif-jp: "Noto Serif", "Shippori Mincho", "Noto Serif JP", Georgia, serif;
+  --font-display-jp: "Shippori Mincho", "Noto Serif JP", "Noto Serif", serif;
+  --font-kyokasho: "Klee One", "Shippori Mincho", serif;
+  --font-brush: "Yuji Syuku", "Shippori Mincho", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  /* taste-skill 2.5.1 exact motion tokens */
+  --m-in: 160ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --m-slide: 260ms;
+  --m-cycle: 3.2s;
+  --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --m-ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-washi);
+    color: var(--color-sumi);
+  }
+
+  html.dark {
+    background-color: var(--color-sumi-dark-bg);
+    color: var(--color-sumi-dark-text);
+  }
+
+  body {
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-vermilion);
+    outline-offset: 2px;
+  }
+}
+
+/* Tactile Washi Fiber Grain Overlay (baked static SVG turbulence, zero GPU churn) */
+.washi-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.038'/%3E%3C/svg%3E");
+}
+
+.dark .washi-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+/* Traditional Seigaiha (青海波 - Blue Ocean Waves) Hairline Pattern */
+.pattern-seigaiha {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%23181715' stroke-opacity='0.055' stroke-width='0.8'%3E%3Ccircle cx='28' cy='28' r='24'/%3E%3Ccircle cx='28' cy='28' r='18'/%3E%3Ccircle cx='28' cy='28' r='12'/%3E%3Ccircle cx='28' cy='28' r='6'/%3E%3Ccircle cx='0' cy='28' r='24'/%3E%3Ccircle cx='0' cy='28' r='18'/%3E%3Ccircle cx='0' cy='28' r='12'/%3E%3Ccircle cx='56' cy='28' r='24'/%3E%3Ccircle cx='56' cy='28' r='18'/%3E%3Ccircle cx='56' cy='28' r='12'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.dark .pattern-seigaiha {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%23F3EEE4' stroke-opacity='0.05' stroke-width='0.8'%3E%3Ccircle cx='28' cy='28' r='24'/%3E%3Ccircle cx='28' cy='28' r='18'/%3E%3Ccircle cx='28' cy='28' r='12'/%3E%3Ccircle cx='28' cy='28' r='6'/%3E%3Ccircle cx='0' cy='28' r='24'/%3E%3Ccircle cx='0' cy='28' r='18'/%3E%3Ccircle cx='0' cy='28' r='12'/%3E%3Ccircle cx='56' cy='28' r='24'/%3E%3Ccircle cx='56' cy='28' r='18'/%3E%3Ccircle cx='56' cy='28' r='12'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Traditional Asanoha (麻の葉 - Hemp Leaf) Lattice Pattern */
+.pattern-asanoha {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23C83E2B' stroke-opacity='0.07' stroke-width='0.7'%3E%3Cpath d='M24 0v48M0 24h48M0 0l48 48M48 0L0 48'/%3E%3Crect x='0.5' y='0.5' width='47' height='47'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Vertical Japanese Tategaki (縦書き) Typography */
+.tategaki {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-display-jp);
+  letter-spacing: 0.18em;
+}
+
+/* Washi Shoji Card System with taste-skill hover & press layer */
+.washi-card {
+  position: relative;
+  background-color: var(--color-washi-card);
+  border: 1px solid var(--color-border-washi);
+  box-shadow:
+    0 1px 2px rgba(24, 23, 21, 0.035),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition:
+    transform 180ms var(--m-ease),
+    border-color 180ms var(--m-ease),
+    box-shadow 180ms var(--m-ease),
+    background-color 180ms var(--m-ease);
+}
+
+.dark .washi-card {
+  background-color: var(--color-sumi-dark-card);
+  border-color: var(--color-sumi-dark-border);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .washi-card-interactive:hover {
+    transform: translateY(-3px);
+    border-color: rgba(200, 62, 43, 0.45);
+    box-shadow:
+      0 14px 30px -10px rgba(24, 23, 21, 0.12),
+      0 2px 6px rgba(200, 62, 43, 0.06);
+  }
+
+  .dark .washi-card-interactive:hover {
+    border-color: rgba(200, 62, 43, 0.55);
+    box-shadow:
+      0 16px 34px -10px rgba(0, 0, 0, 0.58),
+      0 0 0 1px rgba(200, 62, 43, 0.2);
+  }
+}
+
+/* taste-skill Button Step & Press Micro-interaction (.btn-washi) */
+.btn-vermilion {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-vermilion);
+  color: #fffdf9;
+  transition:
+    transform var(--m-in) var(--m-ease),
+    background-color var(--m-in) var(--m-ease),
+    box-shadow var(--m-in) var(--m-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-vermilion:hover {
+    background-color: var(--color-vermilion-hover);
+    transform: translateY(-1.5px);
+    box-shadow: 0 10px 22px -6px rgba(200, 62, 43, 0.45);
+  }
+}
+
+.btn-vermilion:active {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: var(--m-press);
+}
+
+/* Arrow shift on hover (taste-skill rule: 3px right) */
+.m-arrow-host .m-arrow {
+  transition: transform var(--m-in) var(--m-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .m-arrow-host:hover .m-arrow {
+    transform: translateX(3.5px);
+  }
+}
+
+/* Drawn Underline Link (taste-skill rule: draws left-to-right, leaves to right) */
+.m-link {
+  position: relative;
+  display: inline-block;
+}
+
+.m-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background-color: var(--color-vermilion);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 220ms var(--m-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .m-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+/* Carved Shuin / Hanko Vermilion Seal */
+.hanko-seal {
+  border: 2px solid var(--color-vermilion);
+  color: var(--color-vermilion);
+  font-family: var(--font-display-jp);
+  letter-spacing: 0.04em;
+  box-shadow: inset 0 0 0 1px rgba(200, 62, 43, 0.16);
+  position: relative;
+}
+
+/* Hero Word-Mask Line-by-Line Entrance (taste-skill motion.md) */
+@keyframes maskWordRise {
+  0% {
+    transform: translateY(108%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.mask-line > span {
+  display: inline-block;
+  animation: maskWordRise 720ms var(--m-ease-enter) both;
+}
+
+/* Staggered Entrance Choreography */
+@keyframes shojiReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: shojiReveal 480ms var(--m-ease-enter) both;
+}
+
+.stagger-1 { animation-delay: 60ms; }
+.stagger-2 { animation-delay: 120ms; }
+.stagger-3 { animation-delay: 180ms; }
+.stagger-4 { animation-delay: 240ms; }
+.stagger-5 { animation-delay: 300ms; }
+
+/* Hanko Stamp Slam Animation (for Mastery & Handwriting Completion!) */
+@keyframes hankoStampSlam {
+  0% {
+    opacity: 0;
+    transform: scale(2.1) rotate(-14deg);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-6deg);
+  }
+  100% {
+    opacity: 0.94;
+    transform: scale(1) rotate(-7deg);
+  }
+}
+
+.animate-hanko-slam {
+  animation: hankoStampSlam 460ms var(--m-ease-enter) both;
+}
+
+@keyframes inkRipple {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.animate-ink-ripple {
+  animation: inkRipple 800ms var(--m-ease-enter) forwards;
+}
+
+/* Ambient Painterly Ink Mesh (taste-skill dealt effect: gradient-mesh, slow 14s drift) */
+@keyframes inkMeshDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2.5%, -2%, 0) scale(1.04);
+  }
+}
+
+.animate-ink-mesh {
+  animation: inkMeshDrift 14s ease-in-out infinite;
+}
+
+/* Floating Sakura / Washi Gold Dust Particles */
+@keyframes sakuraFloat {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.45;
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(-45px, 105vh, 0) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+.animate-sakura {
+  animation: sakuraFloat linear infinite;
+}
+
+/* Pulsing Diagram Signal Comet (taste-skill diagrams.md 3.2s cycle) */
+@keyframes diagramPulse {
+  0% {
+    stroke-dashoffset: 240;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.animate-diagram-comet {
+  stroke-dasharray: 28 220;
+  animation: diagramPulse var(--m-cycle) linear infinite;
+}
+
+/* Wet-ink progressive SVG hint stroke animation */
+@keyframes wetHintDraw {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0.4;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.animate-wet-stroke {
+  stroke-dasharray: 100;
+  animation: wetHintDraw 540ms var(--m-ease-enter) forwards;
+}
+
+/* 3D Flashcard Perspective & Tactile Flip */
+.perspective-1000 {
+  perspective: 1400px;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 520ms var(--m-ease-enter);
+}
+
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
+/* Handwriting canvas touch protection */
+.writing-canvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Furigana clean rendering */
+ruby {
+  ruby-align: center;
+}
+
+ruby rt {
+  font-size: 0.56em;
+  color: var(--color-sumi-muted);
+  font-weight: 500;
+  user-select: none;
+}
+
+.dark ruby rt {
+  color: var(--color-sumi-dark-muted);
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .mask-line > span,
+  .animate-hanko-slam,
+  .animate-ink-mesh,
+  .animate-sakura,
+  .animate-diagram-comet,
+  .washi-card,
+  .washi-card-interactive,
+  .btn-vermilion {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
